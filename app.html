@@ -1,0 +1,2012 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Career Counsellor</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f1f4f8;
+            color: #202938;
+            min-height: 100vh;
+            padding: 35px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #243b64;
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #667085;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        /* ================================
+           MAIN CARD
+        ================================= */
+
+        .main-card {
+            background: #ffffff;
+            border: 1px solid #dce2ea;
+            border-radius: 14px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(20, 35, 60, 0.08);
+        }
+
+        /* ================================
+           SECURITY NOTICE
+        ================================= */
+
+        .security-note {
+            background: #fff8e6;
+            border: 1px solid #f0d58a;
+            border-radius: 8px;
+            padding: 13px 15px;
+            margin-bottom: 24px;
+            color: #765b00;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* ================================
+           FORM
+        ================================= */
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            font-size: 17px;
+            font-weight: 700;
+            color: #26364f;
+            margin-bottom: 10px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            border: 1px solid #bcc7d6;
+            border-radius: 7px;
+            font-size: 16px;
+            color: #202938;
+            background: #ffffff;
+        }
+
+        input {
+            height: 50px;
+            padding: 0 15px;
+        }
+
+        textarea {
+            min-height: 150px;
+            padding: 15px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #4267a9;
+            box-shadow: 0 0 0 3px rgba(66, 103, 169, 0.12);
+        }
+
+        .helper-text {
+            margin-top: 7px;
+            color: #667085;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* ================================
+           PERSONA CHECKBOXES
+        ================================= */
+
+        .persona-box {
+            background: #f7f9fc;
+            border: 1px solid #dce2ea;
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .persona-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 10px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .persona-option:hover {
+            background: #eaf0fa;
+        }
+
+        .persona-option input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #315aa6;
+            flex-shrink: 0;
+        }
+
+        .persona-option label {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 600;
+            color: #26364f;
+            cursor: pointer;
+        }
+
+        .selected-personas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 13px;
+        }
+
+        .persona-tag {
+            background: #e8eef9;
+            color: #315aa6;
+            border-radius: 20px;
+            padding: 7px 12px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* ================================
+           BUTTONS
+        ================================= */
+
+        .button-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 15px 23px;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            opacity: 0.92;
+        }
+
+        button:disabled {
+            cursor: not-allowed;
+            opacity: 0.55;
+            transform: none;
+        }
+
+        .ask-button {
+            background: #315aa6;
+        }
+
+        .multiple-button {
+            background: #34714f;
+        }
+
+        .clear-button {
+            background: #6b7280;
+        }
+
+        /* ================================
+           STATUS
+        ================================= */
+
+        .status {
+            min-height: 25px;
+            margin-top: 18px;
+            color: #8a5a00;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        /* ================================
+           RESULTS
+        ================================= */
+
+        .results-section {
+            margin-top: 30px;
+        }
+
+        .results-title {
+            color: #243b64;
+            font-size: 27px;
+            margin-bottom: 18px;
+        }
+
+        .single-result {
+            display: none;
+        }
+
+        .result-card {
+            background: #ffffff;
+            border: 1px solid #dce2ea;
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 5px 18px rgba(20, 35, 60, 0.07);
+        }
+
+        .result-card h2 {
+            color: #315aa6;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .answer {
+            line-height: 1.75;
+            font-size: 16px;
+            white-space: pre-wrap;
+            color: #303b4d;
+        }
+
+        .copy-button {
+            background: #34714f;
+            margin-top: 20px;
+        }
+
+        /* ================================
+           MULTIPLE PERSONA RESULTS
+        ================================= */
+
+        .multiple-results {
+            display: none;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .persona-result-card {
+            background: #ffffff;
+            border: 1px solid #dce2ea;
+            border-radius: 14px;
+            padding: 23px;
+            box-shadow: 0 5px 18px rgba(20, 35, 60, 0.07);
+        }
+
+        .persona-result-card h3 {
+            color: #315aa6;
+            font-size: 21px;
+            margin-bottom: 14px;
+        }
+
+        .persona-result-card p {
+            color: #303b4d;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+
+        .multi-copy-button {
+            background: #34714f;
+            margin-top: 18px;
+            padding: 10px 15px;
+            font-size: 14px;
+        }
+
+        /* ================================
+           ERROR
+        ================================= */
+
+        .error-message {
+            background: #fff0f0;
+            border: 1px solid #e0a0a0;
+            color: #8b2222;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            line-height: 1.5;
+        }
+
+        /* ================================
+           HISTORY
+        ================================= */
+
+        .history-section {
+            background: #ffffff;
+            border: 1px solid #dce2ea;
+            border-radius: 14px;
+            padding: 28px;
+            margin-top: 30px;
+            box-shadow: 0 5px 18px rgba(20, 35, 60, 0.07);
+        }
+
+        .history-section h2 {
+            color: #243b64;
+            margin-bottom: 18px;
+        }
+
+        .history-item {
+            border: 1px solid #dce2ea;
+            border-left: 5px solid #315aa6;
+            border-radius: 8px;
+            padding: 17px;
+            margin-bottom: 14px;
+            background: #fafbfd;
+        }
+
+        .history-item h3 {
+            color: #315aa6;
+            margin-bottom: 8px;
+        }
+
+        .history-item p {
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .history-time {
+            display: block;
+            margin-top: 10px;
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        .empty-history {
+            color: #6b7280;
+        }
+
+        /* ================================
+           RESPONSIVE
+        ================================= */
+
+        @media (max-width: 800px) {
+
+            .multiple-results {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            body {
+                padding: 20px 12px;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
+
+            .main-card,
+            .result-card,
+            .history-section {
+                padding: 20px;
+            }
+
+            .button-row {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <h1>AI Career Counsellor</h1>
+
+    <p class="subtitle">
+        Get career guidance from different AI career counsellor perspectives using Gemini AI
+    </p>
+
+
+    <!-- ==========================================
+         MAIN APPLICATION
+    =========================================== -->
+
+    <div class="main-card">
+
+
+        <!-- SECURITY NOTICE -->
+
+        <div class="security-note">
+
+            <strong>API Key Security:</strong>
+
+            Enter your Gemini API key only for this session.
+            Do not publish your real API key on GitHub.
+
+        </div>
+
+
+        <!-- ==========================================
+             API KEY
+        =========================================== -->
+
+        <div class="form-group">
+
+            <label for="apiKey">
+                Gemini API Key
+            </label>
+
+            <input
+                type="password"
+                id="apiKey"
+                placeholder="Enter your Gemini API key"
+                autocomplete="off"
+            >
+
+            <p class="helper-text">
+                The key is used only in your browser to make the Gemini API request.
+                It is not stored in this application.
+            </p>
+
+        </div>
+
+
+        <!-- ==========================================
+             PERSONA SELECTION
+        =========================================== -->
+
+        <div class="form-group">
+
+            <label>
+                Select Persona(s)
+            </label>
+
+
+            <div class="persona-box">
+
+
+                <!-- TECHNICAL -->
+
+                <div class="persona-option">
+
+                    <input
+                        type="checkbox"
+                        id="technical"
+                        value="Technical Career Counsellor"
+                        onchange="updateSelectedPersonaTags()"
+                    >
+
+                    <label for="technical">
+                        Technical Career Counsellor
+                    </label>
+
+                </div>
+
+
+                <!-- HR -->
+
+                <div class="persona-option">
+
+                    <input
+                        type="checkbox"
+                        id="hr"
+                        value="HR & Placement Counsellor"
+                        onchange="updateSelectedPersonaTags()"
+                    >
+
+                    <label for="hr">
+                        HR & Placement Counsellor
+                    </label>
+
+                </div>
+
+
+                <!-- ACADEMIC -->
+
+                <div class="persona-option">
+
+                    <input
+                        type="checkbox"
+                        id="academic"
+                        value="Academic & Research Counsellor"
+                        onchange="updateSelectedPersonaTags()"
+                    >
+
+                    <label for="academic">
+                        Academic & Research Counsellor
+                    </label>
+
+                </div>
+
+
+                <!-- ENTREPRENEURSHIP -->
+
+                <div class="persona-option">
+
+                    <input
+                        type="checkbox"
+                        id="entrepreneurship"
+                        value="Entrepreneurship Counsellor"
+                        onchange="updateSelectedPersonaTags()"
+                    >
+
+                    <label for="entrepreneurship">
+                        Entrepreneurship Counsellor
+                    </label>
+
+                </div>
+
+
+            </div>
+
+
+            <p class="helper-text">
+                Select one persona to receive one perspective, or select multiple personas to compare their perspectives.
+            </p>
+
+
+            <div
+                class="selected-personas"
+                id="selectedPersonaTags"
+            ></div>
+
+        </div>
+
+
+        <!-- ==========================================
+             QUESTION
+        =========================================== -->
+
+        <div class="form-group">
+
+            <label for="careerQuestion">
+                Enter Career Question
+            </label>
+
+            <textarea
+                id="careerQuestion"
+                placeholder="Example: I know Python and basic Machine Learning. What should I learn to become an AI Engineer?"
+            ></textarea>
+
+        </div>
+
+
+        <!-- ==========================================
+             BUTTONS
+        =========================================== -->
+
+        <div class="button-row">
+
+
+            <button
+                class="ask-button"
+                id="askButton"
+                onclick="askOnePersona()"
+            >
+                Ask One Persona
+            </button>
+
+
+            <button
+                class="multiple-button"
+                id="multipleButton"
+                onclick="askMultiplePersonas()"
+            >
+                Ask Multiple Personas
+            </button>
+
+
+            <button
+                class="clear-button"
+                onclick="clearForm()"
+            >
+                Clear
+            </button>
+
+
+        </div>
+
+
+        <p
+            class="status"
+            id="status"
+        ></p>
+
+
+    </div>
+
+
+    <!-- ==========================================
+         RESULTS
+    =========================================== -->
+
+    <section class="results-section">
+
+
+        <!-- SINGLE PERSONA RESULT -->
+
+        <div
+            class="single-result"
+            id="singleResult"
+        >
+
+            <h2 class="results-title">
+                Career Advice
+            </h2>
+
+
+            <div class="result-card">
+
+                <h2 id="selectedPersonaTitle"></h2>
+
+
+                <div
+                    class="answer"
+                    id="selectedAnswer"
+                ></div>
+
+
+                <button
+                    class="copy-button"
+                    onclick="copySelectedAnswer()"
+                >
+                    Copy Advice
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- MULTIPLE PERSONA RESULTS -->
+
+        <div
+            class="multiple-results"
+            id="multipleResults"
+        ></div>
+
+
+    </section>
+
+
+    <!-- ==========================================
+         CHAT HISTORY
+    =========================================== -->
+
+    <section class="history-section">
+
+        <h2>
+            Chat History
+        </h2>
+
+
+        <div id="history">
+
+            <p class="empty-history">
+                No career questions have been submitted yet.
+            </p>
+
+        </div>
+
+    </section>
+
+
+</div>
+
+
+<script>
+
+
+    /* =================================================
+       PERSONA DEFINITIONS
+       =================================================
+
+       These are intentionally short.
+
+       The detailed role instructions are placed inside
+       the Gemini prompt instead of being displayed in
+       the frontend.
+    */
+
+
+    const personas = {
+
+        "Technical Career Counsellor":
+            "Focus on AI/ML, programming, software development, technical skills, projects, portfolios, and technical career preparation.",
+
+        "HR & Placement Counsellor":
+            "Focus on resumes, interviews, employability, recruitment, communication, workplace readiness, and placement preparation.",
+
+        "Academic & Research Counsellor":
+            "Focus on higher studies, MS/M.Tech, PhD, research, certifications, academic development, and research careers.",
+
+        "Entrepreneurship Counsellor":
+            "Focus on startups, business ideas, freelancing, product development, entrepreneurship, innovation, and business skills."
+
+    };
+
+
+    /* =================================================
+       GET SELECTED PERSONAS
+       ================================================= */
+
+
+    function getSelectedPersonas() {
+
+        const checkboxes =
+            document.querySelectorAll(
+                'input[type="checkbox"]:checked'
+            );
+
+
+        return Array.from(checkboxes)
+            .map(
+                checkbox => checkbox.value
+            );
+
+    }
+
+
+    /* =================================================
+       UPDATE SELECTED PERSONA TAGS
+       ================================================= */
+
+
+    function updateSelectedPersonaTags() {
+
+        const selected =
+            getSelectedPersonas();
+
+
+        const container =
+            document.getElementById(
+                "selectedPersonaTags"
+            );
+
+
+        container.innerHTML = "";
+
+
+        selected.forEach(
+            persona => {
+
+                const tag =
+                    document.createElement(
+                        "span"
+                    );
+
+
+                tag.className =
+                    "persona-tag";
+
+
+                tag.textContent =
+                    persona;
+
+
+                container.appendChild(
+                    tag
+                );
+
+            }
+        );
+
+    }
+
+
+    /* =================================================
+       GET USER INPUTS
+       ================================================= */
+
+
+    function getInputs() {
+
+        const apiKey =
+            document
+            .getElementById("apiKey")
+            .value
+            .trim();
+
+
+        const selectedPersonas =
+            getSelectedPersonas();
+
+
+        const question =
+            document
+            .getElementById("careerQuestion")
+            .value
+            .trim();
+
+
+        return {
+
+            apiKey: apiKey,
+
+            personas: selectedPersonas,
+
+            question: question
+
+        };
+
+    }
+
+
+    /* =================================================
+       VALIDATE INPUTS
+       ================================================= */
+
+
+    function validateInputs(
+        minimumPersonas
+    ) {
+
+        const inputs =
+            getInputs();
+
+
+        if (!inputs.apiKey) {
+
+            alert(
+                "Please enter your Gemini API key."
+            );
+
+            return false;
+
+        }
+
+
+        if (
+            inputs.personas.length <
+            minimumPersonas
+        ) {
+
+            if (
+                minimumPersonas === 1
+            ) {
+
+                alert(
+                    "Please select one persona."
+                );
+
+            }
+            else {
+
+                alert(
+                    "Please select at least two personas."
+                );
+
+            }
+
+            return false;
+
+        }
+
+
+        if (
+            inputs.question === ""
+        ) {
+
+            alert(
+                "Please enter a career question."
+            );
+
+            return false;
+
+        }
+
+
+        return true;
+
+    }
+
+
+    /* =================================================
+       LOADING STATE
+       ================================================= */
+
+
+    function setLoading(
+        loading,
+        message
+    ) {
+
+        document
+            .getElementById("askButton")
+            .disabled =
+            loading;
+
+
+        document
+            .getElementById("multipleButton")
+            .disabled =
+            loading;
+
+
+        document
+            .getElementById("status")
+            .textContent =
+            message;
+
+    }
+
+
+    /* =================================================
+       CREATE PROMPT FOR ONE PERSONA
+       ================================================= */
+
+
+    function createSinglePersonaPrompt(
+        persona,
+        question
+    ) {
+
+        return `
+
+You are an AI Career Counsellor.
+
+Your current professional role is:
+
+${persona}
+
+ROLE:
+Give advice only from the perspective of the
+${persona}.
+
+PERSONA FOCUS:
+${personas[persona]}
+
+AUDIENCE:
+A university student seeking career guidance.
+
+CONTEXT:
+The user is asking a question about career development,
+education, employment, skills, internships, professional
+development, or related career decisions.
+
+IMPORTANT SCOPE RULE:
+If the user's question is outside the professional
+area of ${persona}, respond exactly:
+
+"I don't know. This question is outside my area of expertise as a ${persona}."
+
+Do not attempt to answer an unrelated question.
+
+FORMAT:
+Give a direct and useful answer.
+Use short paragraphs or bullet points.
+Keep the response concise.
+
+CONSTRAINTS:
+Stay strictly within the ${persona} perspective.
+Do not pretend to be another type of counsellor.
+Do not invent personal experiences.
+Give realistic and actionable advice.
+
+LANGUAGE:
+Use simple, clear and professional English.
+
+USER QUESTION:
+"${question}"
+
+Now answer the user's question from the
+${persona} perspective.
+
+`;
+
+    }
+
+
+    /* =================================================
+       CREATE ONE MULTI-PERSONA PROMPT
+       =================================================
+
+       IMPORTANT:
+
+       All selected personas are placed into ONE prompt.
+
+       Therefore:
+
+       1 user question
+              ↓
+       1 structured prompt
+              ↓
+       1 Gemini API request
+              ↓
+       Multiple persona responses
+    */
+
+
+    function createMultiPersonaPrompt(
+        selectedPersonas,
+        question
+    ) {
+
+        let personaInstructions = "";
+
+
+        selectedPersonas.forEach(
+            (persona, index) => {
+
+                personaInstructions += `
+
+PERSONA ${index + 1}:
+${persona}
+
+FOCUS:
+${personas[persona]}
+
+`;
+
+            }
+        );
+
+
+        return `
+
+You are an AI Career Counsellor system.
+
+The user has selected multiple career counsellor
+personas.
+
+You must answer the SAME user question separately
+from each selected persona.
+
+SELECTED PERSONAS:
+${personaInstructions}
+
+AUDIENCE:
+A university student seeking career guidance.
+
+CONTEXT:
+The user wants different professional perspectives
+on the same career question.
+
+IMPORTANT SCOPE RULE:
+Each persona must answer ONLY questions that are
+relevant to its professional area.
+
+If a question is outside a persona's area of expertise,
+that persona must respond exactly:
+
+"I don't know. This question is outside my area of expertise as a [PERSONA NAME]."
+
+Do not make a persona answer a question outside
+its professional domain.
+
+FORMAT:
+
+For EACH selected persona, return a separate section
+using EXACTLY this structure:
+
+### PERSONA: [PERSONA NAME]
+
+[response]
+
+### END PERSONA
+
+Do not combine the responses.
+
+Do not skip any selected persona.
+
+Each response should be concise and useful.
+
+PERSONA DIFFERENCE RULE:
+The responses must reflect the different professional
+perspectives of the selected personas.
+
+Do not give identical answers to every persona.
+
+USER QUESTION:
+"${question}"
+
+${personaInstructions}
+
+Now provide one separate response for every selected
+persona.
+
+`;
+
+    }
+
+
+    /* =================================================
+       GEMINI API CALL
+       ================================================= */
+
+
+    async function callGemini(
+        prompt,
+        apiKey
+    ) {
+
+        const endpoint =
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="
+            +
+            encodeURIComponent(apiKey);
+
+
+        let response;
+
+
+        try {
+
+            response =
+                await fetch(
+                    endpoint,
+                    {
+
+                        method: "POST",
+
+                        headers: {
+
+                            "Content-Type":
+                                "application/json"
+
+                        },
+
+                        body:
+                            JSON.stringify({
+
+                                contents: [
+
+                                    {
+
+                                        parts: [
+
+                                            {
+
+                                                text:
+                                                    prompt
+
+                                            }
+
+                                        ]
+
+                                    }
+
+                                ]
+
+                            })
+
+                    }
+                );
+
+        }
+
+        catch (error) {
+
+            throw new Error(
+                "Unable to connect to Gemini. Check your internet connection."
+            );
+
+        }
+
+
+        let data;
+
+
+        try {
+
+            data =
+                await response.json();
+
+        }
+
+        catch (error) {
+
+            throw new Error(
+                "Gemini returned an invalid response."
+            );
+
+        }
+
+
+        if (!response.ok) {
+
+            const message =
+                data?.error?.message
+                ||
+                "Gemini API request failed.";
+
+
+            throw new Error(
+                message
+            );
+
+        }
+
+
+        const answer =
+            data
+            ?.candidates?.[0]
+            ?.content?.parts?.[0]
+            ?.text;
+
+
+        if (!answer) {
+
+            throw new Error(
+                "Gemini did not return an answer."
+            );
+
+        }
+
+
+        return answer;
+
+    }
+
+
+    /* =================================================
+       ASK ONE PERSONA
+       ================================================= */
+
+
+    async function askOnePersona() {
+
+        if (
+            !validateInputs(1)
+        ) {
+
+            return;
+
+        }
+
+
+        const {
+
+            apiKey,
+            personas: selectedPersonas,
+            question
+
+        } = getInputs();
+
+
+        if (
+            selectedPersonas.length !== 1
+        ) {
+
+            alert(
+                "Please select exactly one persona for 'Ask One Persona'."
+            );
+
+            return;
+
+        }
+
+
+        const persona =
+            selectedPersonas[0];
+
+
+        setLoading(
+            true,
+            "Generating advice from " +
+            persona +
+            "..."
+        );
+
+
+        hideResults();
+
+
+        try {
+
+            const prompt =
+                createSinglePersonaPrompt(
+                    persona,
+                    question
+                );
+
+
+            const answer =
+                await callGemini(
+                    prompt,
+                    apiKey
+                );
+
+
+            document
+                .getElementById(
+                    "selectedPersonaTitle"
+                )
+                .textContent =
+                persona;
+
+
+            document
+                .getElementById(
+                    "selectedAnswer"
+                )
+                .textContent =
+                answer;
+
+
+            document
+                .getElementById(
+                    "singleResult"
+                )
+                .style
+                .display =
+                "block";
+
+
+            addHistory(
+                question,
+                persona,
+                answer
+            );
+
+
+            setLoading(
+                false,
+                "Response generated successfully."
+            );
+
+        }
+
+        catch (error) {
+
+            setLoading(
+                false,
+                "Error: " +
+                error.message
+            );
+
+        }
+
+    }
+
+
+    /* =================================================
+       ASK MULTIPLE PERSONAS
+       =================================================
+
+       IMPORTANT:
+
+       This function makes ONLY ONE Gemini API request.
+
+       The selected personas are included in one prompt.
+    */
+
+
+    async function askMultiplePersonas() {
+
+        if (
+            !validateInputs(2)
+        ) {
+
+            return;
+
+        }
+
+
+        const {
+
+            apiKey,
+            personas: selectedPersonas,
+            question
+
+        } = getInputs();
+
+
+        setLoading(
+            true,
+            "Generating responses from the selected counsellors..."
+        );
+
+
+        hideResults();
+
+
+        const resultsContainer =
+            document.getElementById(
+                "multipleResults"
+            );
+
+
+        resultsContainer.innerHTML =
+            "";
+
+
+        try {
+
+            /*
+                ONE PROMPT
+                ONE GEMINI API REQUEST
+            */
+
+            const prompt =
+                createMultiPersonaPrompt(
+                    selectedPersonas,
+                    question
+                );
+
+
+            const completeAnswer =
+                await callGemini(
+                    prompt,
+                    apiKey
+                );
+
+
+            /*
+                Extract each persona's response
+            */
+
+            const results =
+                parseMultiPersonaResponse(
+                    completeAnswer,
+                    selectedPersonas
+                );
+
+
+            /*
+                Display each persona separately
+            */
+
+            results.forEach(
+                result => {
+
+                    createPersonaResultCard(
+                        result.persona,
+                        result.answer
+                    );
+
+                }
+            );
+
+
+            resultsContainer.style.display =
+                "grid";
+
+
+            addHistory(
+                question,
+                selectedPersonas.join(", "),
+                completeAnswer
+            );
+
+
+            setLoading(
+                false,
+                "Responses generated successfully using ONE Gemini API request."
+            );
+
+        }
+
+        catch (error) {
+
+            resultsContainer.style.display =
+                "none";
+
+
+            setLoading(
+                false,
+                "Error: " +
+                error.message
+            );
+
+        }
+
+    }
+
+
+    /* =================================================
+       PARSE MULTI PERSONA RESPONSE
+       ================================================= */
+
+
+    function parseMultiPersonaResponse(
+        completeAnswer,
+        selectedPersonas
+    ) {
+
+        const results = [];
+
+
+        selectedPersonas.forEach(
+            persona => {
+
+                const marker =
+                    "### PERSONA: " +
+                    persona;
+
+
+                const start =
+                    completeAnswer.indexOf(
+                        marker
+                    );
+
+
+                if (
+                    start === -1
+                ) {
+
+                    results.push({
+
+                        persona:
+                            persona,
+
+                        answer:
+                            "No separate response was returned for this persona."
+
+                    });
+
+                    return;
+
+                }
+
+
+                const contentStart =
+                    start +
+                    marker.length;
+
+
+                const endMarker =
+                    "### END PERSONA";
+
+
+                const end =
+                    completeAnswer.indexOf(
+                        endMarker,
+                        contentStart
+                    );
+
+
+                let answer;
+
+
+                if (
+                    end === -1
+                ) {
+
+                    answer =
+                        completeAnswer
+                        .substring(
+                            contentStart
+                        )
+                        .trim();
+
+                }
+                else {
+
+                    answer =
+                        completeAnswer
+                        .substring(
+                            contentStart,
+                            end
+                        )
+                        .trim();
+
+                }
+
+
+                results.push({
+
+                    persona:
+                        persona,
+
+                    answer:
+                        answer
+
+                });
+
+            }
+        );
+
+
+        return results;
+
+    }
+
+
+    /* =================================================
+       CREATE PERSONA RESULT CARD
+       ================================================= */
+
+
+    function createPersonaResultCard(
+        persona,
+        answer
+    ) {
+
+        const container =
+            document.getElementById(
+                "multipleResults"
+            );
+
+
+        const card =
+            document.createElement(
+                "div"
+            );
+
+
+        card.className =
+            "persona-result-card";
+
+
+        const title =
+            document.createElement(
+                "h3"
+            );
+
+
+        title.textContent =
+            persona;
+
+
+        const answerElement =
+            document.createElement(
+                "p"
+            );
+
+
+        answerElement.textContent =
+            answer;
+
+
+        const copyButton =
+            document.createElement(
+                "button"
+            );
+
+
+        copyButton.className =
+            "multi-copy-button";
+
+
+        copyButton.textContent =
+            "Copy Advice";
+
+
+        copyButton.onclick =
+            function() {
+
+                navigator
+                    .clipboard
+                    .writeText(
+                        answer
+                    )
+                    .then(
+                        function() {
+
+                            alert(
+                                "Advice copied successfully."
+                            );
+
+                        }
+                    )
+                    .catch(
+                        function() {
+
+                            alert(
+                                "Unable to copy the advice."
+                            );
+
+                        }
+                    );
+
+            };
+
+
+        card.appendChild(
+            title
+        );
+
+
+        card.appendChild(
+            answerElement
+        );
+
+
+        card.appendChild(
+            copyButton
+        );
+
+
+        container.appendChild(
+            card
+        );
+
+    }
+
+
+    /* =================================================
+       HIDE RESULTS
+       ================================================= */
+
+
+    function hideResults() {
+
+        document
+            .getElementById(
+                "singleResult"
+            )
+            .style
+            .display =
+            "none";
+
+
+        document
+            .getElementById(
+                "multipleResults"
+            )
+            .style
+            .display =
+            "none";
+
+
+        document
+            .getElementById(
+                "multipleResults"
+            )
+            .innerHTML =
+            "";
+
+    }
+
+
+    /* =================================================
+       COPY SINGLE ANSWER
+       ================================================= */
+
+
+    function copySelectedAnswer() {
+
+        const answer =
+            document
+            .getElementById(
+                "selectedAnswer"
+            )
+            .textContent;
+
+
+        if (!answer) {
+
+            return;
+
+        }
+
+
+        navigator
+            .clipboard
+            .writeText(
+                answer
+            )
+            .then(
+                function() {
+
+                    alert(
+                        "Career advice copied successfully."
+                    );
+
+                }
+            )
+            .catch(
+                function() {
+
+                    alert(
+                        "Unable to copy the advice."
+                    );
+
+                }
+            );
+
+    }
+
+
+    /* =================================================
+       CHAT HISTORY
+       ================================================= */
+
+
+    function addHistory(
+        question,
+        persona,
+        answer
+    ) {
+
+        const history =
+            document.getElementById(
+                "history"
+            );
+
+
+        const emptyMessage =
+            history.querySelector(
+                ".empty-history"
+            );
+
+
+        if (
+            emptyMessage
+        ) {
+
+            emptyMessage.remove();
+
+        }
+
+
+        const item =
+            document.createElement(
+                "div"
+            );
+
+
+        item.className =
+            "history-item";
+
+
+        const title =
+            document.createElement(
+                "h3"
+            );
+
+
+        title.textContent =
+            persona;
+
+
+        const questionText =
+            document.createElement(
+                "p"
+            );
+
+
+        questionText.textContent =
+            "Question: " +
+            question +
+            "\n\nResponse:\n" +
+            answer;
+
+
+        const time =
+            document.createElement(
+                "span"
+            );
+
+
+        time.className =
+            "history-time";
+
+
+        time.textContent =
+            new Date()
+            .toLocaleString();
+
+
+        item.appendChild(
+            title
+        );
+
+
+        item.appendChild(
+            questionText
+        );
+
+
+        item.appendChild(
+            time
+        );
+
+
+        history.prepend(
+            item
+        );
+
+    }
+
+
+    /* =================================================
+       CLEAR FORM
+       ================================================= */
+
+
+    function clearForm() {
+
+        document
+            .getElementById(
+                "careerQuestion"
+            )
+            .value =
+            "";
+
+
+        document
+            .getElementById(
+                "status"
+            )
+            .textContent =
+            "";
+
+
+        document
+            .getElementById(
+                "singleResult"
+            )
+            .style
+            .display =
+            "none";
+
+
+        document
+            .getElementById(
+                "multipleResults"
+            )
+            .style
+            .display =
+            "none";
+
+
+        document
+            .getElementById(
+                "multipleResults"
+            )
+            .innerHTML =
+            "";
+
+
+        const checkboxes =
+            document.querySelectorAll(
+                'input[type="checkbox"]'
+            );
+
+
+        checkboxes.forEach(
+            checkbox => {
+
+                checkbox.checked =
+                    false;
+
+            }
+        );
+
+
+        updateSelectedPersonaTags();
+
+    }
+
+
+    /* =================================================
+       INITIALIZATION
+       ================================================= */
+
+
+    updateSelectedPersonaTags();
+
+
+</script>
+
+
+</body>
+
+</html>
